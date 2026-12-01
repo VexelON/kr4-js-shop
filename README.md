@@ -33,3 +33,6 @@
 1. Открыть проект в VS Code.
 2. Запустить через расширение Live Server (или любой локальный сервер).
 3. Перейти на `index.html`.
+
+## Ссылка на опубликованный проект
+GitHub Pages: https://vexelon.github.io/kr4-js-shop/
