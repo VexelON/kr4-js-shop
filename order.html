@@ -7,6 +7,7 @@
     <title>Оформление заявки – Учебный интернет-магазин</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
                 <span class="visually-hidden">Открыть меню</span>
                 <span class="site-nav__toggle-icon"></span>
             </button>
+            <button id="theme-toggle" class="button button--secondary" style="padding: 5px 10px; font-size: 14px; margin-left: 10px;">Тёмная тема</button>
             <nav class="site-nav" id="site-navigation" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
@@ -36,6 +38,9 @@
                     <li class="site-nav__item">
                         <a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a>
                     </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -51,20 +56,20 @@
         <section class="section">
             <h1>Оформление заявки</h1>
 
-            <form class="order-form" action="#" method="post">
+            <form class="order-form" id="order-form" novalidate>
                 <div class="order-form__field">
                     <label class="order-form__label" for="order-name-page">Имя</label>
-                    <input class="order-form__input" id="order-name-page" name="name" type="text" required>
+                    <input class="order-form__input" id="order-name-page" name="name" type="text">
                 </div>
 
                 <div class="order-form__field">
                     <label class="order-form__label" for="order-email-page">E-mail</label>
-                    <input class="order-form__input" id="order-email-page" name="email" type="email" required>
+                    <input class="order-form__input" id="order-email-page" name="email" type="email">
                 </div>
 
                 <div class="order-form__field">
                     <label class="order-form__label" for="order-phone-page">Телефон</label>
-                    <input class="order-form__input" id="order-phone-page" name="phone" type="tel" required>
+                    <input class="order-form__input" id="order-phone-page" name="phone" type="tel">
                 </div>
 
                 <div class="order-form__field">
@@ -84,6 +89,10 @@
         <p>&copy; 2026 Учебный проект. Все права защищены.</p>
         <p>Дисциплина: фронтенд и бэкенд разработка</p>
     </footer>
+
+    <script src="js/data.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
 
 </body>
 </html>

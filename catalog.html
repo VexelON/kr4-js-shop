@@ -7,6 +7,9 @@
     <title>Каталог товаров – Учебный интернет-магазин</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -20,6 +23,7 @@
                 <span class="visually-hidden">Открыть меню</span>
                 <span class="site-nav__toggle-icon"></span>
             </button>
+            <button id="theme-toggle" class="button button--secondary" style="padding: 5px 10px; font-size: 14px; margin-left: 10px;">Тёмная тема</button>
             <nav class="site-nav" id="site-navigation" aria-label="Основная навигация">
                 <ul class="site-nav__list">
                     <li class="site-nav__item">
@@ -36,6 +40,9 @@
                     </li>
                     <li class="site-nav__item">
                         <a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
                     </li>
                 </ul>
             </nav>
@@ -63,88 +70,44 @@
         <section class="catalog-layout">
             <aside class="catalog-filters">
                 <h2>Фильтры</h2>
+                <form class="filters-form" action="#" method="get" onsubmit="return false;">
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="search-input">Поиск по названию</label>
+                        <input class="order-form__input" type="text" id="search-input" placeholder="Введите название...">
+                    </div>
 
-                <form class="filters-form" action="#" method="get">
-                    <fieldset>
-                        <legend>Категория</legend>
-                        <label>
-                            <input type="checkbox" name="category" value="all">
-                            Все товары
-                        </label>
-                        <label>
-                            <input type="checkbox" name="category" value="popular">
-                            Популярные
-                        </label>
-                        <label>
-                            <input type="checkbox" name="category" value="new">
-                            Новинки
-                        </label>
-                    </fieldset>
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="category-filter">Категория</label>
+                        <select class="order-form__select" id="category-filter">
+                            <option value="all">Все товары</option>
+                            <option value="lighting">Освещение</option>
+                            <option value="furniture">Мебель</option>
+                            <option value="electronics">Электроника</option>
+                            <option value="accessories">Аксессуары</option>
+                        </select>
+                    </div>
 
-                    <fieldset>
-                        <legend>Цена</legend>
-                        <label for="price-from">От</label>
-                        <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-                        <label for="price-to">До</label>
-                        <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-                    </fieldset>
-
-                    <button class="button button--primary" type="submit">Применить</button>
+                    <div class="order-form__field">
+                        <label class="order-form__label" for="sort-select">Сортировка</label>
+                        <select class="order-form__select" id="sort-select">
+                            <option value="default">По умолчанию</option>
+                            <option value="price-asc">Сначала дешевле</option>
+                            <option value="price-desc">Сначала дороже</option>
+                            <option value="name">По названию (А-Я)</option>
+                        </select>
+                    </div>
                 </form>
             </aside>
 
             <section class="catalog-products">
                 <h2>Список товаров</h2>
+                
+                <p id="empty-message" style="display: none; padding: 20px; background: #f7f7f7; border-left: 4px solid #b00020;">
+                    По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
+                </p>
 
                 <div class="products-grid">
-                    <article class="product-card">
-                        <img 
-                            class="product-card__image" 
-                            src="images/product-1.jpg" 
-                            srcset="images/product-1-480.jpg 480w, images/product-1-960.jpg 960w" 
-                            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" 
-                            alt="Товар 1"
-                            width="640" height="480"
-                            loading="lazy"
-                        >
-                        <h3 class="product-card__title">Товар 1</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 1000 руб.</p>
-                        <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-                    </article>
-
-                    <article class="product-card">
-                        <img 
-                            class="product-card__image" 
-                            src="images/product-2.jpg" 
-                            srcset="images/product-2-480.jpg 480w, images/product-2-960.jpg 960w" 
-                            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" 
-                            alt="Товар 2"
-                            width="640" height="480"
-                            loading="lazy"
-                        >
-                        <h3 class="product-card__title">Товар 2</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 1500 руб.</p>
-                        <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-                    </article>
-
-                    <article class="product-card">
-                        <img 
-                            class="product-card__image" 
-                            src="images/product-3.jpg" 
-                            srcset="images/product-3-480.jpg 480w, images/product-3-960.jpg 960w" 
-                            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" 
-                            alt="Товар 3"
-                            width="640" height="480"
-                            loading="lazy"
-                        >
-                        <h3 class="product-card__title">Товар 3</h3>
-                        <p class="product-card__description">Краткое описание учебного товара.</p>
-                        <p class="product-card__price">Цена: 2000 руб.</p>
-                        <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-                    </article>
+                    <!-- Карточки будут генерироваться через JS -->
                 </div>
             </section>
         </section>

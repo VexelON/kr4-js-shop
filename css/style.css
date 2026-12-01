@@ -558,3 +558,20 @@ a:focus-visible {
 .skip-link:focus {
     top: 0;
 }
+
+
+
+/* Тёмная тема */
+body.dark-theme {
+    --color-bg: #121212;
+    --color-text: #e0e0e0;
+    --color-muted: #a0a0a0;
+    --color-surface: #1e1e1e;
+    --color-surface-accent: #2c2c2c;
+    --color-border: #333333;
+    --color-white: #121212;
+}
+body.dark-theme .button--primary {
+    background-color: var(--color-primary);
+    color: #fff;
+}
